@@ -32,8 +32,26 @@ public static class IdentitySeed
         var adminUser = await userManager.FindByEmailAsync(adminEmail);
         if (adminUser is null)
         {
-            logger.LogWarning("A conta configurada em Admin:Email ainda não existe. Registe-a e reinicie a aplicação para atribuir a função Admin.");
-            return;
+            var adminPassword = configuration["Admin:Password"];
+            if (string.IsNullOrWhiteSpace(adminPassword))
+            {
+                logger.LogWarning("A conta configurada em Admin:Email ainda não existe.");
+                return;
+            }
+
+            adminUser = new IdentityUser
+            {
+                UserName = adminEmail,
+                Email = adminEmail,
+                EmailConfirmed = true
+            };
+
+            var createResult = await userManager.CreateAsync(adminUser, adminPassword);
+            if (!createResult.Succeeded)
+            {
+                throw new InvalidOperationException(
+                    $"Não foi possível criar a conta administradora: {string.Join("; ", createResult.Errors.Select(error => error.Description))}");
+            }
         }
 
         if (!await userManager.IsInRoleAsync(adminUser, AdministratorRole))
