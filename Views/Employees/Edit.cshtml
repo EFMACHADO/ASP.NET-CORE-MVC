@@ -1,0 +1,21 @@
+@model GestaoEmpregados.Models.EmployeeFormViewModel
+@{
+    ViewData["Title"] = "Editar empregado";
+}
+
+<h1>Editar empregado</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" asp-route-id="@Model.Id">
+            <input asp-for="Id" type="hidden" />
+            <partial name="_Form" model="Model" />
+            <button type="submit" class="btn btn-primary">Guardar alterações</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,46 @@
+@model IEnumerable<GestaoEmpregados.Models.Employee>
+@{
+    ViewData["Title"] = "Empregados";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Empregados</h1>
+    <a class="btn btn-primary" asp-action="Create">Adicionar empregado</a>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Ainda não existem empregados registados.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Departamento</th>
+                    <th>Data de contratação</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var employee in Model)
+            {
+                <tr>
+                    <td>@employee.FirstName @employee.LastName</td>
+                    <td>@employee.Email</td>
+                    <td>@employee.Department.Name</td>
+                    <td>@employee.HireDate.ToString("d")</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Details" asp-route-id="@employee.Id">Detalhes</a> |
+                        <a asp-action="Edit" asp-route-id="@employee.Id">Editar</a> |
+                        <a asp-action="Delete" asp-route-id="@employee.Id">Eliminar</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

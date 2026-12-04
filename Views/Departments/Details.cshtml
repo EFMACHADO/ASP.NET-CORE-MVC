@@ -1,0 +1,23 @@
+@model GestaoEmpregados.Models.Department
+@{
+    ViewData["Title"] = "Detalhes do departamento";
+}
+
+<h1>@Model.Name</h1>
+<p>@(Model.Description ?? "Sem descrição.")</p>
+<h2 class="h4 mt-4">Empregados (@Model.Employees.Count)</h2>
+@if (Model.Employees.Count == 0)
+{
+    <p class="text-muted">Este departamento ainda não tem empregados.</p>
+}
+else
+{
+    <ul>
+    @foreach (var employee in Model.Employees.OrderBy(employee => employee.LastName))
+    {
+        <li>@employee.FirstName @employee.LastName</li>
+    }
+    </ul>
+}
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Voltar</a>

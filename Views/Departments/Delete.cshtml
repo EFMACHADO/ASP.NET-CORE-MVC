@@ -1,0 +1,21 @@
+@model GestaoEmpregados.Models.Department
+@{
+    ViewData["Title"] = "Eliminar departamento";
+}
+
+<h1>Eliminar departamento</h1>
+<div asp-validation-summary="All" class="text-danger"></div>
+<p>Confirma que pretende eliminar o departamento <strong>@Model.Name</strong>?</p>
+@if (Model.Employees.Count > 0)
+{
+    <p class="text-warning">Este departamento tem @Model.Employees.Count empregado(s) e não pode ser eliminado.</p>
+}
+else
+{
+    <form asp-action="Delete" asp-route-id="@Model.Id">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+}
+<a asp-action="Index" class="btn btn-outline-secondary mt-2">Voltar à lista</a>

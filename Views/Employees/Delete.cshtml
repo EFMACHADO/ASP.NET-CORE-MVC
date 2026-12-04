@@ -1,0 +1,18 @@
+@model GestaoEmpregados.Models.Employee
+@{
+    ViewData["Title"] = "Eliminar empregado";
+}
+
+<h1>Eliminar empregado</h1>
+<p>Confirma que pretende eliminar <strong>@Model.FirstName @Model.LastName</strong>?</p>
+<dl class="row">
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+    <dt class="col-sm-3">Departamento</dt>
+    <dd class="col-sm-9">@Model.Department.Name</dd>
+</dl>
+<form asp-action="Delete" asp-route-id="@Model.Id">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>

@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="px-4 py-5 my-4 text-center">
+    <h1 class="display-5 fw-bold">Gestão de Empregados</h1>
+    <div class="col-lg-7 mx-auto">
+        <p class="lead mb-4">Gira os empregados e departamentos da sua organização num único local.</p>
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="d-flex gap-3 justify-content-center">
+                <a class="btn btn-primary btn-lg" asp-controller="Employees" asp-action="Index">Gerir empregados</a>
+                <a class="btn btn-outline-secondary btn-lg" asp-controller="Departments" asp-action="Index">Gerir departamentos</a>
+            </div>
+        }
+        else if (!(User.Identity?.IsAuthenticated ?? false))
+        {
+            <a class="btn btn-primary btn-lg" asp-area="Identity" asp-page="/Account/Login">Iniciar sessão</a>
+        }
+        else
+        {
+            <p class="text-muted">A sua conta não tem permissões de administrador.</p>
+        }
+    </div>
+</div>

@@ -1,0 +1,20 @@
+@model GestaoEmpregados.Models.Department
+@{
+    ViewData["Title"] = "Adicionar departamento";
+}
+
+<h1>Adicionar departamento</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <partial name="_Form" model="Model" />
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

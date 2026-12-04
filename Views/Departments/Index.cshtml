@@ -1,0 +1,42 @@
+@model IEnumerable<GestaoEmpregados.Models.Department>
+@{
+    ViewData["Title"] = "Departamentos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Departamentos</h1>
+    <a class="btn btn-primary" asp-action="Create">Adicionar departamento</a>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Ainda não existem departamentos registados.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Descrição</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var department in Model)
+            {
+                <tr>
+                    <td>@department.Name</td>
+                    <td>@department.Description</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Details" asp-route-id="@department.Id">Detalhes</a> |
+                        <a asp-action="Edit" asp-route-id="@department.Id">Editar</a> |
+                        <a asp-action="Delete" asp-route-id="@department.Id">Eliminar</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
