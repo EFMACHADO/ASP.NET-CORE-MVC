@@ -1,0 +1,15 @@
+@model GestaoEmpregados.Models.Servico
+@{
+    ViewData["Title"] = "Adicionar serviço";
+}
+
+<h1>Adicionar serviço</h1>
+<form asp-action="Create" method="post">
+    <partial name="_Form" />
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
